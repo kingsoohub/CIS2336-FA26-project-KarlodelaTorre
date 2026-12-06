@@ -262,3 +262,70 @@ body {
   font-size: clamp(1.7rem, 3vw, 2.2rem);
   line-height: 1.2;
 }
+
+.page-content { padding: 38px 8px 0; }
+
+.page-content h2 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--houston-red);
+  color: var(--deep-red);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+
+.faq-list { display: grid; gap: 12px; }
+.faq-item { border: 1px solid #d4d6d7; border-left: 4px solid var(--houston-red); border-radius: 4px; background: #ffffff; }
+.faq-item summary { padding: 14px 16px; color: #222222; font-weight: 700; cursor: pointer; }
+.faq-item p { margin: 0; padding: 0 16px 16px; }
+
+.booking-note { margin: 0 0 22px; padding: 14px 16px; border-left: 4px solid var(--houston-red); background: #f3f3f3; }
+.booking-form { padding: 24px; border: 1px solid #d4d6d7; border-radius: 6px; background: #ffffff; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field-wide { grid-column: 1 / -1; }
+.form-field label { font-weight: 700; }
+.form-field input,
+.form-field select,
+.form-field textarea { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #707579; border-radius: 4px; background: #ffffff; color: #111111; font: inherit; }
+.form-field textarea { resize: vertical; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus { outline: 3px solid #c8102e55; border-color: var(--deep-red); }
+.form-field small { color: #4b4f51; }
+.booking-submit { margin-top: 20px; padding: 11px 18px; border: 0; border-radius: 4px; background: var(--deep-red); color: #ffffff; font: inherit; font-weight: 700; cursor: pointer; }
+.booking-submit:hover,
+.booking-submit:focus-visible { background: #74091b; }
+.booking-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.form-status { min-height: 1.5em; margin: 16px 0 0; font-weight: 600; }
+
+@media (max-width: 650px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-field-wide { grid-column: auto; }
+  .booking-form { padding: 18px; }
+}
+
+
+.coming-soon-wrap { min-height: 46vh; display: grid; place-items: center; padding: 40px 24px; }
+.coming-soon { margin: 0; color: var(--deep-red); font-size: clamp(3rem, 9vw, 6rem); font-weight: 700; line-height: 1.05; text-align: center; }
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 280px;
+  margin: 30px 0 40px;
+  object-fit: cover;
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  border: 1px solid #d4d6d7;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .hero-image { height: 190px; margin: 22px 0 30px; }
+}

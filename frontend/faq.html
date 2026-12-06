@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Answers to frequently asked questions about the UH Sugar Land Student Center.">
+  <title>FAQ | UH Sugar Land Student Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="university-header">
+      <a class="brand" href="index.html" aria-label="University of Houston home">
+        <img src="https://logodix.com/logo/14153.png" alt="University of Houston logo">
+        <span>University of Houston</span>
+      </a>
+    </header>
+    <div class="student-center-title"><h1>UH Sugar Land Student Center</h1></div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu"><span class="menu-icon" aria-hidden="true">☰</span> Menu</button>
+      <ul class="nav-list" id="primary-menu"></ul>
+    </nav>
+    <main><section class="page-content" aria-labelledby="page-heading"><h2 id="page-heading">Frequently Asked Questions</h2><div class="faq-list">
+  <details class="faq-item"><summary>Where do I go for academic advising?</summary><p>Advising is handled by your college, not a central office. The Info Desk can point you to the right building based on your major, or you can check uh.edu for your specific college's advising page.</p></details>
+  <details class="faq-item"><summary>Where do I report a lost item?</summary><p>Start at the Info Desk in the Student Centers. They can check for items found in the building or direct you to UHPD for items lost elsewhere on campus.</p></details>
+  <details class="faq-item"><summary>Where do I go for IT help?</summary><p>The UIT Technology Commons is located in the basement of M.D. Anderson Library, across from the Student Centers. Walk-in services are 8:00 AM - 8:00 PM M-F. You can also call at 713-743-1411.</p></details>
+  <details class="faq-item"><summary>Where is the Office of Admissions?</summary><p>The Office of Admissions is in the Welcome Center at 4434 University Drive. Their hours are 8:00 AM - 5:00 PM M-Th and 8:30 AM - 5:00 PM on Fridays. You can also call at 713-743-1010.</p></details>
+  <details class="faq-item"><summary>Where do I get my Cougar Card?</summary><p>The Cougar Card Office is in the Welcome Center at 4434 University Drive. For more information please refer to the Cougar Card section in your UH Go App.</p></details>
+</div></section></main>
+    <footer class="developer-footer" id="contact">
+      <h2>Developer Contact</h2>
+      <ul><li>Karlo de la Torre</li><li>krdelato@CougarNet.UH.EDU</li></ul>
+    </footer>
+  </div>
+  <script>
+    const navigationPages = [
+      { label: "Home", href: "index.html" },
+      { label: "FAQ", href: "FAQ.html", current: true },
+      { label: "Conference & Reservations", href: "roombooking.html" },
+      { label: "Dine & Shop", href: "dine-shop.html" },
+      { label: "Reference", href: "reference.html" }
+    ];
+    const menu = document.querySelector("#primary-menu");
+    const menuToggle = document.querySelector(".menu-toggle");
+    navigationPages.forEach((page) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = page.href;
+      link.textContent = page.label;
+      if (page.current) link.setAttribute("aria-current", "page");
+      item.appendChild(link);
+      menu.appendChild(item);
+    });
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      menu.classList.toggle("is-open", !isExpanded);
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

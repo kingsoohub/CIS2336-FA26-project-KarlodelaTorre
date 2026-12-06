@@ -1,1 +1,61 @@
-<!--Nothing to see here-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dining and shopping options at the UH Sugar Land Student Center.">
+  <title>Dine &amp; Shop | UH Sugar Land Student Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="university-header">
+      <a class="brand" href="index.html" aria-label="University of Houston home">
+        <img src="https://logodix.com/logo/14153.png" alt="University of Houston logo">
+        <span>University of Houston</span>
+      </a>
+    </header>
+    <div class="student-center-title"><h1>UH Sugar Land Student Center</h1></div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu"><span class="menu-icon" aria-hidden="true">☰</span> Menu</button>
+      <ul class="nav-list" id="primary-menu"></ul>
+    </nav>
+    <main>
+      <section class="coming-soon-wrap" aria-label="Dine and Shop update"><p class="coming-soon">Coming Soon!</p></section>
+    </main>
+    <footer class="developer-footer" id="contact">
+      <h2>Developer Contact</h2>
+      <ul><li>Karlo de la Torre</li><li>krdelato@CougarNet.UH.EDU</li></ul>
+    </footer>
+  </div>
+  <script>
+    const navigationPages = [
+      { label: "Home", href: "index.html" },
+      { label: "FAQ", href: "FAQ.html" },
+      { label: "Conference & Reservations", href: "roombooking.html" },
+      { label: "Dine & Shop", href: "dine-shop.html", current: true },
+      { label: "Reference", href: "reference.html" }
+    ];
+    const menu = document.querySelector("#primary-menu");
+    const menuToggle = document.querySelector(".menu-toggle");
+    navigationPages.forEach((page) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = page.href;
+      link.textContent = page.label;
+      if (page.current) link.setAttribute("aria-current", "page");
+      item.appendChild(link);
+      menu.appendChild(item);
+    });
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      menu.classList.toggle("is-open", !isExpanded);
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

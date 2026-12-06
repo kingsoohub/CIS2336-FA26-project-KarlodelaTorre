@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request a conference or meeting room at the UH Sugar Land Student Center.">
+  <title>Room Booking | UH Sugar Land Student Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="university-header">
+      <a class="brand" href="index.html" aria-label="University of Houston home">
+        <img src="https://logodix.com/logo/14153.png" alt="University of Houston logo">
+        <span>University of Houston</span>
+      </a>
+    </header>
+    <div class="student-center-title"><h1>UH Sugar Land Student Center</h1></div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu"><span class="menu-icon" aria-hidden="true">☰</span> Menu</button>
+      <ul class="nav-list" id="primary-menu"></ul>
+    </nav>
+    <main><section class="page-content" aria-labelledby="page-heading"><h2 id="page-heading">Conference &amp; Room Booking</h2><p class="booking-note" id="availability-note">Choose a room and enter your request details. Availability must be confirmed by the backend before a reservation is complete.</p><form class="booking-form" id="booking-form"><div class="form-grid">
+  <div class="form-field"><label for="requester-name">Name <span aria-hidden="true">*</span></label><input id="requester-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+  <div class="form-field"><label for="requester-email">Email <span aria-hidden="true">*</span></label><input id="requester-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+  <div class="form-field"><label for="room">Room <span aria-hidden="true">*</span></label><select id="room" name="roomId" required><option value="">Select a room</option><option value="room-a" data-capacity="12">Room A — up to 12 people</option><option value="room-b" data-capacity="20">Room B — up to 20 people</option><option value="room-c" data-capacity="30">Room C — up to 30 people</option><option value="room-d" data-capacity="60">Room D — up to 60 people</option><option value="room-e" data-capacity="100">Room E — up to 100 people</option></select></div>
+  <div class="form-field"><label for="booking-date">Date <span aria-hidden="true">*</span></label><input id="booking-date" name="date" type="date" required></div>
+  <div class="form-field"><label for="start-time">Start time <span aria-hidden="true">*</span></label><input id="start-time" name="startTime" type="time" required></div>
+  <div class="form-field"><label for="end-time">End time <span aria-hidden="true">*</span></label><input id="end-time" name="endTime" type="time" required></div>
+  <div class="form-field"><label for="attendees">Number of attendees <span aria-hidden="true">*</span></label><input id="attendees" name="attendees" type="number" min="1" max="100" step="1" inputmode="numeric" required></div>
+  <div class="form-field form-field-wide"><label for="purpose">Event purpose <span aria-hidden="true">*</span></label><textarea id="purpose" name="purpose" rows="4" maxlength="500" required></textarea><small>Up to 500 characters.</small></div>
+</div><button class="booking-submit" type="submit">Submit booking request</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></section></main>
+    <footer class="developer-footer" id="contact">
+      <h2>Developer Contact</h2>
+      <ul><li>Karlo de la Torre</li><li>krdelato@CougarNet.UH.EDU</li></ul>
+    </footer>
+  </div>
+  <script>
+    const navigationPages = [
+      { label: "Home", href: "index.html" },
+      { label: "FAQ", href: "FAQ.html" },
+      { label: "Conference & Reservations", href: "roombooking.html", current: true },
+      { label: "Dine & Shop", href: "dine-shop.html" },
+      { label: "Reference", href: "reference.html" }
+    ];
+    const menu = document.querySelector("#primary-menu");
+    const menuToggle = document.querySelector(".menu-toggle");
+    navigationPages.forEach((page) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = page.href;
+      link.textContent = page.label;
+      if (page.current) link.setAttribute("aria-current", "page");
+      item.appendChild(link);
+      menu.appendChild(item);
+    });
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      menu.classList.toggle("is-open", !isExpanded);
+    });
+  </script>
+
+  <script>
+    const form = document.querySelector("#booking-form");
+    const room = document.querySelector("#room");
+    const attendees = document.querySelector("#attendees");
+    const startTime = document.querySelector("#start-time");
+    const endTime = document.querySelector("#end-time");
+    const bookingDate = document.querySelector("#booking-date");
+    const statusMessage = document.querySelector("#form-status");
+    const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    bookingDate.min = localToday;
+    function validateBooking() {
+      const selectedRoom = room.selectedOptions[0];
+      const capacity = Number(selectedRoom?.dataset.capacity || 0);
+      const guestCount = Number(attendees.value);
+      attendees.setCustomValidity(capacity && guestCount > capacity ? "This room holds up to " + capacity + " attendees. Choose a larger room or reduce the attendee count." : "");
+      endTime.setCustomValidity(startTime.value && endTime.value && endTime.value <= startTime.value ? "End time must be later than start time." : "");
+      return form.reportValidity();
+    }
+    [room, attendees, startTime, endTime, bookingDate].forEach((field) => { field.addEventListener("input", validateBooking); field.addEventListener("change", validateBooking); });
+    // Form submission is handled by script.js, which sends the request to the backend.
+  </script>
+  <script src="script.js"></script>
+  </body>
+</html>

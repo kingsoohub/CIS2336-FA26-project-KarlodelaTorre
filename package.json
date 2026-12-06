@@ -1,0 +1,25 @@
+{
+  "name": "cis2336-fa26-project-karlodelatorre",
+  "version": "1.0.0",
+  "description": "```text CIS2336-FA26-project-KarlodelaTorre/ ├── frontend/ │   ├── index.html  (Homepage)     ├── FAQ.html     ├── roombooking.html     ├── reference.html │   └── script.js ├── backend/ │   └── app.js ├── package.json └── README.md ```",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kingsoohub/CIS2336-FA26-project-KarlodelaTorre.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kingsoohub/CIS2336-FA26-project-KarlodelaTorre/issues"
+  },
+  "homepage": "https://github.com/kingsoohub/CIS2336-FA26-project-KarlodelaTorre#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

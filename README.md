@@ -3,7 +3,7 @@
 ## Project structure
 
 ```text
-project-folder/
+CIS2336-FA26-project-KarlodelaTorre/
 ├── frontend/
 │   ├── index.html  (Homepage)
     ├── FAQ.html
@@ -16,16 +16,15 @@ project-folder/
 └── README.md
 ```
 
-## Below is an example of instruction on how to test/run the app (first-time setup). 
-## You need to update it to reflect how to test/use your app.
+## How to test/run the app (first-time setup). 
 
-In VS code, open a terminal in the project root (the folder containing both `frontend` and `backend`) and run:
+In VS code, open a terminal in the CIS2336-FA26-project-KarlodelaTorre folder and run:
 
 ```bash
 npm init -y
-npm install express path
+npm install express cors
 node backend/app.js
 
 ```
-Open http://localhost:8080  in a browser and test the interactive web app.
+Open http://localhost:3000/index.html  in a browser and test the interactive web app.
 
