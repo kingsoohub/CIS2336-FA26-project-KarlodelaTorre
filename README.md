@@ -9,6 +9,8 @@ CIS2336-FA26-project-KarlodelaTorre/
     ├── FAQ.html
     ├── roombooking.html
     ├── reference.html
+    ├── dine-shop.html
+    ├── style.css
 │   └── script.js
 ├── backend/
 │   └── app.js
